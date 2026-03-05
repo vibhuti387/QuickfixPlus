@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up – QuickFix+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#5B21FF;--secondary:#9333EA;--accent:#3B82F6;
+  --gradient:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+  --glass:rgba(255,255,255,.1);--glass-b:rgba(255,255,255,.2);
+  --sh-md:0 10px 30px rgba(0,0,0,.15);--r-md:16px;--tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Inter',sans-serif;background:var(--gradient);background-attachment:fixed;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{max-width:520px;width:100%;padding:0 1rem}
+.form-card{background:var(--glass);backdrop-filter:blur(12px);border-radius:var(--r-md);padding:2.5rem;box-shadow:var(--sh-md);border:1px solid var(--glass-b)}
+h2{text-align:center;margin-bottom:1rem;font-weight:700}
+.tab-toggle{display:flex;background:rgba(255,255,255,.1);border-radius:var(--r-md);overflow:hidden;margin-bottom:2rem}
+.tab-btn{flex:1;padding:1rem;background:transparent;border:none;color:#fff;font-weight:600;cursor:pointer;transition:var(--tr)}
+.tab-btn.active{background:#fff;color:var(--primary)}
+.form-group{margin-bottom:1.5rem}
+label{display:block;margin-bottom:.5rem;font-weight:500;color:rgba(255,255,255,.9)}
+.form-control{width:100%;padding:1rem 1.2rem;background:rgba(255,255,255,.15);border:1px solid var(--glass-b);border-radius:var(--r-md);color:#fff;font-size:1rem;transition:var(--tr)}
+.form-control:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.btn{display:block;width:100%;padding:1rem;border:none;border-radius:var(--r-md);font-weight:600;color:var(--primary);background:#fff;cursor:pointer;transition:var(--tr);margin-top:1rem}
+.btn:hover{background:#f0f0ff;transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="form-card">
+    <h2>Create Account</h2>
+    <div class="tab-toggle">
+      <button class="tab-btn active" data-role="user">User</button>
+      <button class="tab-btn" data-role="worker">Worker</button>
+    </div>
+    <form id="signupForm">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" class="form-control" required placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-control" id="signup-email" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" class="form-control" id="signup-pass" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+    <p style="text-align:center;margin-top:1rem">Already have an account? <a href="login.html" style="color:#fff">Login</a></p>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=function(){
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  this.classList.add('active');
+});
+document.getElementById('signupForm').onsubmit=e=>{
+  e.preventDefault();
+  const role=document.querySelector('.tab-btn.active').dataset.role;
+  const email=document.getElementById('signup-email').value;
+  localStorage.setItem('user',JSON.stringify({email,role}));
+  alert(`Signed up as ${role}!`);
+  setTimeout(()=>location.href=role+'-dashboard.html',1200);
+};
+</script>
+</body>
+</html>

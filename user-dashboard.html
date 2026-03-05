@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Dashboard – QuickFix+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#5B21FF;--secondary:#9333EA;--accent:#3B82F6;
+  --gradient:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+  --glass:rgba(255,255,255,.1);--glass-b:rgba(255,255,255,.2);
+  --sh-md:0 10px 30px rgba(0,0,0,.15);--r-md:16px;--tr:all .3s ease;
+  --success:#10b981;--warning:#f59e0b;--danger:#ef4444;
+}
+body{font-family:'Inter',sans-serif;background:var(--gradient);background-attachment:fixed;color:#fff;min-height:100vh}
+.container{max-width:1400px;margin:auto;padding:1.5rem}
+
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:1000;backdrop-filter:blur(12px);background:rgba(255,255,255,.08);border-bottom:1px solid var(--glass-b);padding:1rem 0}
+.nav-container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.8rem;font-weight:800;background:linear-gradient(90deg,#fff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.nav-links a{color:#fff;text-decoration:none;margin:0 .8rem;font-weight:500;transition:var(--tr)}
+.nav-links a:hover{color:#ddd}
+
+/* Dashboard Grid */
+.dashboard-grid{display:grid;grid-template-columns:1fr 3fr;gap:2rem;margin-top:2rem}
+@media(max-width:992px){.dashboard-grid{grid-template-columns:1fr}}
+
+/* Sidebar */
+.sidebar{background:var(--glass);backdrop-filter:blur(12px);border-radius:var(--r-md);padding:1.5rem;box-shadow:var(--sh-md);border:1px solid var(--glass-b)}
+.avatar{width:80px;height:80px;border-radius:50%;background:#fff;margin:auto;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--primary);font-weight:800}
+.user-name{text-align:center;margin:1rem 0 .5rem;font-weight:600}
+.user-email{text-align:center;color:rgba(255,255,255,.8);font-size:.9rem}
+.sidebar-menu{margin-top:2rem}
+.menu-item{padding:.8rem 1rem;border-radius:12px;margin:.4rem 0;cursor:pointer;transition:var(--tr);display:flex;align-items:center;gap:.6rem}
+.menu-item.active,.menu-item:hover{background:rgba(255,255,255,.15);font-weight:600}
+
+/* Main Content */
+.main-content{background:var(--glass);backdrop-filter:blur(12px);border-radius:var(--r-md);padding:2rem;box-shadow:var(--sh-md);border:1px solid var(--glass-b)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;margin-bottom:2rem}
+.stat-card{background:rgba(255,255,255,.1);border-radius:var(--r-md);padding:1.2rem;text-align:center;transition:var(--tr)}
+.stat-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.2)}
+.stat-value{font-size:2rem;font-weight:800}
+.stat-label{font-size:.9rem;color:rgba(255,255,255,.8)}
+
+/* Chart */
+.chart-container{position:relative;height:300px;background:rgba(0,0,0,.2);border-radius:var(--r-md);padding:1rem;overflow:hidden}
+canvas{width:100%!important;height:100%!important}
+
+/* Jobs */
+.job-card{background:var(--glass);border-radius:var(--r-md);padding:1.2rem;margin:1rem 0;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--sh-md);border:1px solid var(--glass-b)}
+.job-info h4{font-weight:600}
+.job-status{padding:.4rem .8rem;border-radius:20px;font-size:.8rem;font-weight:600}
+.status-pending{background:var(--warning);color:#fff}
+.status-active{background:var(--success);color:#fff}
+.status-completed{background:var(--accent);color:#fff}
+
+/* Controls */
+.controls{display:flex;gap:1rem;margin:1.5rem 0;align-items:center;flex-wrap:wrap}
+.toggle-switch{position:relative;display:inline-block;width:50px;height:26px}
+.toggle-switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:#ccc;border-radius:34px;transition:var(--tr)}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:4px;bottom:4px;background:#fff;border-radius:50%;transition:var(--tr)}
+input:checked + .slider{background:var(--success)}
+input:checked + .slider:before{transform:translateX(24px)}
+
+/* SOS */
+.sos-btn{position:fixed;bottom:2rem;right:2rem;width:60px;height:60px;background:var(--danger);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 10px 30px rgba(239,68,68,.4);cursor:pointer;z-index:999;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 15px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+
+/* Dark Mode */
+body.dark{--glass:rgba(0,0,0,.3);--glass-b:rgba(255,255,255,.1);background:#111;color:#eee}
+.dark .stat-card,.dark .job-card,.dark .sidebar,.dark .main-content{background:var(--glass);border-color:var(--glass-b)}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">QuickFix+</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="booking.html">Book Now</a>
+      <a href="user-dashboard.html">Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container dashboard-grid">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="avatar">U</div>
+    <div class="user-name">Rahul Sharma</div>
+    <div class="user-email">rahul@quickfix.in</div>
+    <div class="sidebar-menu">
+      <div class="menu-item active"><i class="fas fa-home"></i> Dashboard</div>
+      <div class="menu-item"><i class="fas fa-history"></i> My Bookings</div>
+      <div class="menu-item"><i class="fas fa-cog"></i> Settings</div>
+      <div class="menu-item"><i class="fas fa-sign-out-alt"></i> Logout</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+      <h2>Welcome back, Rahul!</h2>
+      <div class="controls">
+        <label><input type="checkbox" id="elderlyMode"> Elderly Mode</label>
+        <label><input type="checkbox" id="darkMode"> Dark Mode</label>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">Total Jobs</div></div>
+      <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">Active</div></div>
+      <div class="stat-card"><div class="stat-value">₹2,450</div><div class="stat-label">Spent</div></div>
+      <div class="stat-card"><div class="stat-value">4.9</div><div class="stat-label">Rating</div></div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-container">
+      <canvas id="jobChart"></canvas>
+    </div>
+
+    <!-- Recent Jobs -->
+    <h3 style="margin:1.5rem 0 .8rem">Recent Bookings</h3>
+    <div class="job-card">
+      <div class="job-info">
+        <h4>Plumbing Leak Fix</h4>
+        <p>Ramesh Kumar • 2 hours ago</p>
+      </div>
+      <div class="job-status status-active">In Progress</div>
+    </div>
+    <div class="job-card">
+      <div class="job-info">
+        <h4>Math Tutor – Grade 10</h4>
+        <p>Priya Singh • Yesterday</p>
+      </div>
+      <div class="job-status status-completed">Completed</div>
+    </div>
+  </main>
+</div>
+
+<!-- SOS -->
+<div class="sos-btn" onclick="alert('SOS Alert Sent! Help is on the way.')">
+  <i class="fas fa-exclamation"></i>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.getElementById('darkMode').onchange = e => document.body.classList.toggle('dark', e.target.checked);
+document.getElementById('elderlyMode').onchange = e => {
+  if(e.target.checked){
+    document.body.style.fontSize = '1.4rem';
+    document.querySelectorAll('button, input, .btn').forEach(el=>el.style.padding='1rem');
+  } else location.reload();
+};
+
+// Chart
+new Chart(document.getElementById('jobChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Completed', 'Active', 'Pending'],
+    datasets: [{ data: [7, 3, 2], backgroundColor: ['#10b981', '#f59e0b', '#ef4444'], borderWidth: 0 }]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#fff' } } } }
+});
+</script>
+</body>
+</html>

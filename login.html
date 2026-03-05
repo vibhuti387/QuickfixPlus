@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login – QuickFix+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#5B21FF;--secondary:#9333EA;--accent:#3B82F6;
+  --gradient:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+  --glass:rgba(255,255,255,.1);--glass-b:rgba(255,255,255,.2);
+  --sh-md:0 10px 30px rgba(0,0,0,.15);--r-md:16px;--tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Inter',sans-serif;background:var(--gradient);background-attachment:fixed;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{max-width:500px;width:100%;padding:0 1rem}
+.form-card{background:var(--glass);backdrop-filter:blur(12px);border-radius:var(--r-md);padding:2.5rem;box-shadow:var(--sh-md);border:1px solid var(--glass-b)}
+h2{text-align:center;margin-bottom:1.5rem;font-weight:700}
+.form-group{margin-bottom:1.5rem;position:relative}
+label{display:block;margin-bottom:.5rem;font-weight:500;color:rgba(255,255,255,.9)}
+.form-control{width:100%;padding:1rem 1.2rem;background:rgba(255,255,255,.15);border:1px solid var(--glass-b);border-radius:var(--r-md);color:#fff;font-size:1rem;transition:var(--tr)}
+.form-control:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.password-toggle{position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;cursor:pointer;font-size:1.1rem}
+.btn{display:block;width:100%;padding:1rem;border:none;border-radius:var(--r-md);font-weight:600;color:var(--primary);background:#fff;cursor:pointer;transition:var(--tr);margin-top:1rem}
+.btn:hover{background:#f0f0ff;transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="form-card">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-control" id="email" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" class="form-control" id="password" required placeholder="••••••••">
+        <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <p style="text-align:center;margin-top:1rem">Don't have an account? <a href="signup.html" style="color:#fff">Sign Up</a></p>
+  </div>
+</div>
+
+<script>
+document.getElementById('loginForm').onsubmit=e=>{
+  e.preventDefault();
+  const email=document.getElementById('email').value;
+  localStorage.setItem('user',JSON.stringify({email,role:'user'}));
+  alert('Login successful! Redirecting...');
+  setTimeout(()=>location.href='user-dashboard.html',1200);
+};
+document.querySelector('.password-toggle').onclick=function(){
+  const inp=this.previousElementSibling;
+  const type=inp.type==='password'?'text':'password';
+  inp.type=type;
+  this.querySelector('i').classList.toggle('fa-eye');
+  this.querySelector('i').classList.toggle('fa-eye-slash');
+};
+</script>
+</body>
+</html>

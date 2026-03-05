@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuickFix+ – AI Local Services Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#5B21FF;--secondary:#9333EA;--accent:#3B82F6;
+  --gradient:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+  --glass:rgba(255,255,255,.1);--glass-b:rgba(255,255,255,.2);
+  --sh-sm:0 4px 15px rgba(0,0,0,.1);--sh-md:0 10px 30px rgba(0,0,0,.15);
+  --sh-lg:0 20px 50px rgba(0,0,0,.2);
+  --r-sm:12px;--r-md:16px;--r-lg:20px;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Inter',sans-serif;background:var(--gradient);background-attachment:fixed;color:#fff;min-height:100vh;line-height:1.6}
+.container{max-width:1400px;margin:auto;padding:0 1.5rem}
+
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:1000;backdrop-filter:blur(12px);background:rgba(255,255,255,.08);border-bottom:1px solid var(--glass-b);padding:1rem 0;transition:var(--tr)}
+.navbar.scrolled{background:rgba(255,255,255,.15);box-shadow:var(--sh-md)}
+.nav-container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.8rem;font-weight:800;background:linear-gradient(90deg,#fff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#fff;text-decoration:none;font-weight:500;position:relative;transition:var(--tr)}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:#fff;transition:var(--tr)}
+.nav-links a:hover{color:#ddd}
+.nav-links a:hover::after{width:100%}
+.auth-buttons{display:flex;gap:1rem}
+.btn{padding:.75rem 1.5rem;border-radius:var(--r-md);font-weight:600;transition:var(--tr);cursor:pointer;border:none}
+.btn-primary{background:#fff;color:var(--primary)}
+.btn-primary:hover{background:#f0f0ff;transform:translateY(-2px);box-shadow:var(--sh-md)}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff}
+.btn-outline:hover{background:#fff;color:var(--primary);transform:translateY(-2px)}
+.mobile-menu{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:6rem 0 4rem;text-align:center}
+.hero h1{font-size:3.5rem;font-weight:800;margin-bottom:1rem;background:linear-gradient(90deg,#fff,#ddd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.3rem;max-width:700px;margin:auto auto 2rem;color:rgba(255,255,255,.9)}
+.search-bar{max-width:600px;margin:auto auto 3rem;display:flex;background:var(--glass);backdrop-filter:blur(10px);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-lg);border:1px solid var(--glass-b)}
+.search-bar input{flex:1;padding:1.2rem 1.5rem;border:none;background:transparent;color:#fff;font-size:1.1rem}
+.search-bar input::placeholder{color:rgba(255,255,255,.7)}
+.search-bar button{background:#fff;color:var(--primary);border:none;padding:0 2rem;font-weight:600;cursor:pointer;transition:var(--tr)}
+.search-bar button:hover{background:#f0f0ff}
+
+/* Glass Card */
+.glass-card{background:var(--glass);backdrop-filter:blur(12px);border-radius:var(--r-lg);padding:1.5rem;box-shadow:var(--sh-md);border:1px solid var(--glass-b);transition:var(--tr)}
+.glass-card:hover{transform:translateY(-8px);box-shadow:var(--sh-lg)}
+
+/* Features Grid */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin:4rem 0}
+.feature-card{position:relative;overflow:hidden;border-radius:var(--r-lg);cursor:default}
+.feature-icon{width:70px;height:70px;margin:auto auto 1rem;background:var(--glass);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;box-shadow:var(--sh-sm);border:1px solid var(--glass-b)}
+.feature-card h3{font-size:1.4rem;margin:1rem 0 .5rem}
+.feature-card p{font-size:1rem;color:rgba(255,255,255,.9);line-height:1.6}
+
+/* SOS Button */
+.sos-btn{position:fixed;bottom:2rem;right:2rem;width:60px;height:60px;background:#ef4444;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:var(--sh-lg);cursor:pointer;z-index:999;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 15px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+
+/* Testimonials */
+.testimonials{position:relative;overflow:hidden;padding:4rem 0}
+.testimonial-slider{display:flex;transition:transform .5s ease}
+.testimonial-card{min-width:100%;padding:2rem;text-align:center}
+.testimonial-card p{font-style:italic;margin-bottom:1.5rem;font-size:1.1rem;color:rgba(255,255,255,.9)}
+.testimonial-card .author{font-weight:600;color:#fff}
+.slider-dots{display:flex;justify-content:center;gap:.5rem;margin-top:1.5rem}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:var(--tr)}
+.dot.active{background:#fff;transform:scale(1.3)}
+
+/* Footer */
+.footer{background:rgba(0,0,0,.3);backdrop-filter:blur(10px);padding:3rem 0 1.5rem;margin-top:5rem;border-top:1px solid var(--glass-b)}
+.footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-bottom:2rem}
+.footer h4{margin-bottom:1rem;font-weight:600}
+.footer ul{list-style:none}
+.footer a{color:rgba(255,255,255,.8);text-decoration:none;transition:var(--tr)}
+.footer a:hover{color:#fff}
+.copyright{text-align:center;padding-top:1.5rem;border-top:1px solid var(--glass-b);color:rgba(255,255,255,.7);font-size:.9rem}
+
+/* Responsive */
+@media(max-width:992px){.hero h1{font-size:2.8rem}}
+@media(max-width:768px){
+  .nav-links,.auth-buttons{display:none}.mobile-menu{display:block}
+  .hero h1{font-size:2.4rem}.search-bar{flex-direction:column}
+  .search-bar button{padding:1rem}
+}
+@media(max-width:576px){.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">QuickFix+</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+    </ul>
+    <div class="auth-buttons">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="signup.html" class="btn btn-primary">Sign Up</a>
+    </div>
+    <button class="mobile-menu">Menu</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>Fix It Fast. Fix It Right.</h1>
+    <p>AI-Powered Local Services – Plumbing, Electrical, Cleaning, Cooking, Tutors & More</p>
+    <div class="search-bar">
+      <input type="text" placeholder="Plumbing leak, electrician, cleaner...">
+      <button><i class="fas fa-search"></i> Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="container" id="features">
+  <h2 class="section-title" style="text-align:center;font-size:2.5rem;margin:3rem 0 2rem">Why Choose QuickFix+?</h2>
+  <div class="features-grid">
+    <!-- 1. 30-Minute Guarantee -->
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+      <h3>30-Minute Arrival Guarantee</h3>
+      <p>Emergency? We send verified pros within <strong>30 minutes</strong> using AI proximity & real-time tracking.</p>
+    </div>
+
+    <!-- 2. AI Smart Matching -->
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-brain"></i></div>
+      <h3>AI-Powered Smart Matching</h3>
+      <p>Matches you with the <strong>best-fit worker</strong> based on skill, ratings, past jobs, and availability.</p>
+    </div>
+
+    <!-- 3. Multi-Service Super App -->
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-th-large"></i></div>
+      <h3>One App. All Services.</h3>
+      <p>Plumbing, Electrical, Cleaning, Cooking, Tutors, Beauty, Event Help, Delivery – <strong>all in one place</strong>.</p>
+    </div>
+
+    <!-- 4. Verified Workers -->
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3>Verified & Background Checked</h3>
+      <p>Every worker submits ID & address proof. <strong>Your safety is our priority</strong>.</p>
+    </div>
+
+    <!-- 5. In-App Chat & Call -->
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-comments"></i></div>
+      <h3>In-App Chat & Call</h3>
+      <p>Secure voice/text chat. Share images/videos. No personal numbers. <strong>Call recordings stored</strong>.</p>
+    </div>
+
+    <!-- 6. SOS Panic Button -->
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h3>SOS & Panic Button</h3>
+      <p>One-tap emergency alert to QuickFix team, police (opt-in), and your contacts. <strong>Live location shared</strong>.</p>
+    </div>
+
+    <!-- 7. Insurance & Guarantee -->
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-file-shield"></i></div>
+      <h3>Insurance & Service Warranty</h3>
+      <p>Optional insurance for major repairs. <strong>7-day service guarantee</strong> on all jobs.</p>
+    </div>
+
+    <!-- 8. Parts Marketplace -->
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-box"></i></div>
+      <h3>Parts & Inventory Delivery</h3>
+      <p>Need a tap or wire? Buy parts in-app with <strong>express delivery or local pickup</strong>.</p>
+    </div>
+
+    <!-- 9. Elderly Mode -->
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-heart"></i></div>
+      <h3>Elderly & Accessibility Mode</h3>
+      <p>Large buttons, voice commands, <strong>one-tap emergency booking</strong> for seniors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOS Button (Visible on all pages) -->
+<div class="sos-btn" onclick="alert('SOS Alert Sent! Help is on the way. Location shared.')">
+  <i class="fas fa-exclamation"></i>
+</div>
+
+<!-- Testimonials -->
+<section class="testimonials container">
+  <h2 class="section-title">Trusted by Thousands</h2>
+  <div class="testimonial-slider">
+    <div class="testimonial-card glass-card">
+      <p>"Got a plumber in 22 minutes during a flood. Lifesaver!"</p>
+      <div class="author">— Rajesh M.</div>
+    </div>
+    <div class="testimonial-card glass-card">
+      <p>"AI matched me with a 5-star electrician. Perfect fix!"</p>
+      <div class="author">— Priya S.</div>
+    </div>
+  </div>
+  <div class="slider-dots">
+    <div class="dot active"></div><div class="dot"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer-content">
+    <div><h4>QuickFix+</h4><p>AI-Powered Local Service Hub</p></div>
+    <div><h4>Services</h4><ul><li><a href="#">Plumbing</a></li><li><a href="#">Electrical</a></li><li><a href="#">Cleaning</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Safety</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="container copyright">© 2025 QuickFix+. All rights reserved.</div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  // Navbar scroll
+  const nav=document.querySelector('.navbar');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>50));
+
+  // Testimonial slider
+  const slider=document.querySelector('.testimonial-slider');
+  const dots=document.querySelectorAll('.dot');
+  let idx=0;
+  const show=(i)=>{if(!slider)return;slider.style.transform=`translateX(-${i*100}%)`;dots.forEach((d,j)=>d.classList.toggle('active',j===i))}
+  dots.forEach((d,i)=>{d.onclick=()=>{idx=i;show(idx)}});
+  setInterval(()=>{idx=(idx+1)%dots.length;show(idx)},5000);
+});
+</script>
+</body>
+</html>

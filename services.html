@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Services – QuickFix+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#5B21FF;--secondary:#9333EA;--accent:#3B82F6;
+  --gradient:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+  --glass:rgba(255,255,255,.1);--glass-b:rgba(255,255,255,.2);
+  --sh-md:0 10px 30px rgba(0,0,0,.15);--r-md:16px;--tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Inter',sans-serif;background:var(--gradient);background-attachment:fixed;color:#fff;min-height:100vh}
+.container{max-width:1400px;margin:auto;padding:2rem 1.5rem}
+h1{text-align:center;margin:2rem 0 1rem;font-weight:700;font-size:2.8rem;background:linear-gradient(90deg,#fff,#ddd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.filters{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin:2rem 0}
+.filter-btn{padding:.8rem 1.6rem;background:rgba(255,255,255,.15);border:1px solid var(--glass-b);color:#fff;border-radius:50px;cursor:pointer;transition:var(--tr);font-weight:600;position:relative;overflow:hidden}
+.filter-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translateX(-100%);transition:var(--tr)}
+.filter-btn.active,.filter-btn:hover{background:#fff;color:var(--primary);transform:scale(1.05)}
+.filter-btn.active::before{transform:translateX(100%)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem}
+.service-card{background:var(--glass);backdrop-filter:blur(16px);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--sh-md);border:1px solid var(--glass-b);transition:var(--tr);cursor:pointer;position:relative}
+.service-card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 25px 60px rgba(0,0,0,.25)}
+.service-card img{width:100%;height:200px;object-fit:cover;filter:brightness(0.9)}
+.service-info{padding:1.5rem;position:relative}
+.service-icon{position:absolute;top:-20px;right:20px;width:50px;height:50px;background:#fff;color:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:var(--sh-md)}
+.service-info h3{margin:1rem 0 .5rem;font-size:1.4rem;font-weight:600}
+.rating{display:flex;align-items:center;gap:.5rem;margin:.6rem 0}
+.stars{color:#fbbf24;font-size:1.2rem}
+.price{font-weight:700;font-size:1.4rem;color:#fff;margin-top:.5rem}
+.service-badge{position:absolute;top:1rem;left:1rem;background:rgba(16,185,129,.9);color:#fff;padding:.4rem .8rem;border-radius:20px;font-size:.8rem;font-weight:600}
+
+/* Stats Bar */
+.stats-bar{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);padding:1.5rem;border-radius:var(--r-md);text-align:center;margin:3rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.stat-item h3{font-size:2rem;margin:0;font-weight:800}
+.stat-item p{font-size:1rem;color:rgba(255,255,255,.8)}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>All Services</h1>
+  <p style="text-align:center;color:rgba(255,255,255,.9);margin-bottom:2rem">One App. Every Fix You Need.</p>
+
+  <!-- Filters -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="plumbing">Plumbing</button>
+    <button class="filter-btn" data-filter="electrical">Electrical</button>
+    <button class="filter-btn" data-filter="cleaning">Cleaning</button>
+    <button class="filter-btn" data-filter="cooking">Cooking</button>
+    <button class="filter-btn" data-filter="tutors">Tutors</button>
+  </div>
+
+  <!-- Stats Visualization -->
+  <div class="stats-bar">
+    <div class="stat-item"><h3>50+</h3><p>Services</p></div>
+    <div class="stat-item"><h3>10K+</h3><p>Happy Users</p></div>
+    <div class="stat-item"><h3>4.9</h3><p>Avg Rating</p></div>
+    <div class="stat-item"><h3>30 min</h3><p>Arrival</p></div>
+  </div>
+
+  <!-- Services Grid -->
+  <div class="services-grid">
+    <!-- Plumbing -->
+    <div class="service-card" data-category="plumbing">
+      <img src="https://via.placeholder.com/300x200/5B21FF/fff?text=Leak+Fix" alt="">
+      <div class="service-info">
+        <div class="service-icon"><i class="fas fa-toolbox"></i></div>
+        <div class="service-badge">30 min</div>
+        <h3>Emergency Leak Repair</h3>
+        <div class="rating"><div class="stars" data-rating="5"></div><span>4.9</span></div>
+        <div class="price">$45/hr</div>
+      </div>
+    </div>
+
+    <!-- Cleaning -->
+    <div class="service-card" data-category="cleaning">
+      <img src="https://via.placeholder.com/300x200/10b981/fff?text=Deep+Clean" alt="">
+      <div class="service-info">
+        <div class="service-icon"><i class="fas fa-broom"></i></div>
+        <div class="service-badge">Eco-Friendly</div>
+        <h3>Deep Home Cleaning</h3>
+        <div class="rating"><div class="stars" data-rating="5"></div><span>4.9</span></div>
+        <div class="price">$35/hr</div>
+      </div>
+    </div>
+
+    <!-- Cooking -->
+    <div class="service-card" data-category="cooking">
+      <img src="https://via.placeholder.com/300x200/f59e0b/fff?text=Meal+Prep" alt="">
+      <div class="service-info">
+        <div class="service-icon"><i class="fas fa-utensils"></i></div>
+        <div class="service-badge">Veg/Non-Veg</div>
+        <h3>Weekly Meal Prep</h3>
+        <div class="rating"><div class="stars" data-rating="5"></div><span>4.9</span></div>
+        <div class="price">$80/5 meals</div>
+      </div>
+    </div>
+
+    <!-- Tutors -->
+    <div class="service-card" data-category="tutors">
+      <img src="https://via.placeholder.com/300x200/7c3aed/fff?text=Math+Help" alt="">
+      <div class="service-info">
+        <div class="service-icon"><i class="fas fa-calculator"></i></div>
+        <div class="service-badge">CBSE/ICSE</div>
+        <h3>Math & Science Tutor</h3>
+        <div class="rating"><div class="stars" data-rating="5"></div><span>4.9</span></div>
+        <div class="price">$40/hr</div>
+      </div>
+    </div>
+
+    <!-- More cards... -->
+    <div class="service-card" data-category="electrical">
+      <img src="https://via.placeholder.com/300x200/9333EA/fff?text=Wiring" alt="">
+      <div class="service-info">
+        <div class="service-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Wiring & Installation</h3>
+        <div class="rating"><div class="stars" data-rating="4"></div><span>4.7</span></div>
+        <div class="price">$60/hr</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOS Button -->
+<div class="sos-btn" onclick="alert('SOS Alert! Help is on the way.')">
+  <i class="fas fa-exclamation"></i>
+</div>
+
+<script>
+// Filter + Animation
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.style.opacity = '0';
+      setTimeout(() => {
+        card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+        card.style.opacity = '1';
+      }, 200);
+    });
+  });
+});
+
+// Stars
+document.querySelectorAll('.stars').forEach(s => {
+  const r = +s.dataset.rating;
+  s.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const star = document.createElement('i');
+    star.className = i <= r ? 'fas fa-star' : 'far fa-star';
+    s.appendChild(star);
+  }
+});
+</script>
+</body>
+</html>

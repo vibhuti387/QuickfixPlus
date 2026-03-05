@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Service – QuickFix+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#5B21FF;--secondary:#9333EA;--accent:#3B82F6;
+  --gradient:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+  --glass:rgba(255,255,255,.1);--glass-b:rgba(255,255,255,.2);
+  --sh-md:0 10px 30px rgba(0,0,0,.15);--r-md:16px;--tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Inter',sans-serif;background:var(--gradient);background-attachment:fixed;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{max-width:800px;width:100%;padding:0 1rem}
+.booking-card{background:var(--glass);backdrop-filter:blur(12px);border-radius:var(--r-md);padding:2rem;box-shadow:var(--sh-md);border:1px solid var(--glass-b)}
+.progress-steps{display:flex;justify-content:space-between;margin-bottom:2rem}
+.step-item{flex:1;text-align:center;position:relative}
+.step-item::after{content:'';position:absolute;top:20px;left:50%;width:100%;height:2px;background:rgba(255,255,255,.3);z-index:-1}
+.step-item:last-child::after{display:none}
+.step-circle{width:40px;height:40px;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto auto .5rem;font-weight:600}
+.step-item.active .step-circle{background:#fff;color:var(--primary)}
+.form-group{margin-bottom:1.5rem}
+label{display:block;margin-bottom:.5rem;font-weight:500}
+input,select{width:100%;padding:1rem;background:rgba(255,255,255,.15);border:1px solid var(--glass-b);border-radius:var(--r-md);color:#fff;transition:var(--tr)}
+input:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.btn{display:block;width:100%;margin-top:1.5rem;padding:1rem;background:#fff;color:var(--primary);border:none;border-radius:var(--r-md);font-weight:600;cursor:pointer;transition:var(--tr)}
+.btn:hover{background:#f0f0ff;transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="booking-card">
+    <h2 style="text-align:center;margin-bottom:1rem">Book Your Service</h2>
+    <div class="progress-steps">
+      <div class="step-item active"><div class="step-circle">1</div><div>Details</div></div>
+      <div class="step-item"><div class="step-circle">2</div><div>Schedule</div></div>
+      <div class="step-item"><div class="step-circle">3</div><div>Confirm</div></div>
+    </div>
+
+    <form id="bookForm">
+      <div class="form-group">
+        <label>Service</label>
+        <select><option>Plumbing – Leak Repair</option><option>Electrical – Wiring</option></select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" required>
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" required>
+      </div>
+      <div class="form-group">
+        <label>Notes (optional)</label>
+        <textarea rows="3" style="width:100%;padding:1rem;background:rgba(255,255,255,.15);border:1px solid var(--glass-b);border-radius:var(--r-md);color:#fff"></textarea>
+      </div>
+      <button type="submit" class="btn">Proceed to Payment</button>
+    </form>
+  </div>
+</div>
+<!-- Add to <body> of booking.html -->
+<div class="sos-btn" onclick="alert('SOS Activated! Emergency services notified.')">
+  <i class="fas fa-exclamation"></i>
+</div>
+
+<!-- Add to form -->
+<div class="form-group">
+  <label><input type="checkbox"> Add Job Insurance ($5)</label>
+  <p style="font-size:0.9rem;color:#ccc">Covers damage up to $500</p>
+</div>
+
+<div class="form-group">
+  <label>Need Parts?</label>
+  <select>
+    <option>No parts needed</option>
+    <option>Tap + Fittings ($18) – Deliver in 20 min</option>
+    <option>MCB Switch ($12) – Pickup nearby</option>
+  </select>
+</div>
+<script>
+document.getElementById('bookForm').onsubmit=e=>{
+  e.preventDefault();
+  alert('Booking confirmed! (Demo)');
+  setTimeout(()=>location.href='user-dashboard.html',1200);
+};
+</script>
+</body>
+</html>

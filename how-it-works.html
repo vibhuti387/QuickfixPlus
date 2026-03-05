@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How It Works – QuickFix+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#5B21FF;--secondary:#9333EA;--accent:#3B82F6;
+  --gradient:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+  --glass:rgba(255,255,255,.1);--glass-b:rgba(255,255,255,.2);
+  --sh-sm:0 4px 15px rgba(0,0,0,.1);--sh-md:0 10px 30px rgba(0,0,0,.15);
+  --sh-lg:0 20px 50px rgba(0,0,0,.2);
+  --r-sm:12px;--r-md:16px;--r-lg:20px;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Inter',sans-serif;background:var(--gradient);background-attachment:fixed;color:#fff;min-height:100vh;line-height:1.6}
+.container{max-width:1400px;margin:auto;padding:0 1.5rem}
+
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:1000;backdrop-filter:blur(12px);background:rgba(255,255,255,.08);border-bottom:1px solid var(--glass-b);padding:1rem 0;transition:var(--tr)}
+.navbar.scrolled{background:rgba(255,255,255,.15);box-shadow:var(--sh-md)}
+.nav-container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.8rem;font-weight:800;background:linear-gradient(90deg,#fff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#fff;text-decoration:none;font-weight:500;position:relative;transition:var(--tr)}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:#fff;transition:var(--tr)}
+.nav-links a:hover::after{width:100%}
+.auth-buttons{display:flex;gap:1rem}
+.btn{padding:.75rem 1.5rem;border-radius:var(--r-md);font-weight:600;transition:var(--tr);cursor:pointer;border:none}
+.btn-primary{background:#fff;color:var(--primary)}
+.btn-primary:hover{background:#f0f0ff;transform:translateY(-2px);box-shadow:var(--sh-md)}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff}
+.btn-outline:hover{background:#fff;color:var(--primary);transform:translateY(-2px)}
+.mobile-menu{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:6rem 0 3rem;text-align:center}
+.hero h1{font-size:3.5rem;font-weight:800;margin-bottom:1rem;background:linear-gradient(90deg,#fff,#ddd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.3rem;max-width:800px;margin:auto auto 2rem;color:rgba(255,255,255,.9)}
+
+/* Steps */
+.steps-container{margin:4rem 0}
+.step-card{background:var(--glass);backdrop-filter:blur(12px);border-radius:var(--r-lg);padding:2rem;box-shadow:var(--sh-md);border:1px solid var(--glass-b);position:relative;overflow:hidden;transition:var(--tr);opacity:0;transform:translateY(30px)}
+.step-card.visible{opacity:1;transform:translateY(0)}
+.step-card:hover{transform:translateY(-8px);box-shadow:var(--sh-lg)}
+.step-number{position:absolute;top:-20px;left:-20px;width:70px;height:70px;background:#fff;color:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;box-shadow:var(--sh-md)}
+.step-icon{width:80px;height:80px;margin:0 auto 1.5rem;background:var(--glass);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#fff;border:1px solid var(--glass-b)}
+.step-card h3{font-size:1.6rem;margin:1rem 0 .5rem;font-weight:600}
+.step-card p{color:rgba(255,255,255,.9);font-size:1.1rem;line-height:1.7}
+
+/* AI Flow */
+.ai-flow{margin:5rem 0;text-align:center}
+.ai-flow h2{font-size:2.2rem;margin-bottom:2rem}
+.ai-steps{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2rem}
+.ai-step{flex:1;min-width:200px}
+.ai-step-icon{width:90px;height:90px;margin:auto;background:var(--glass);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:#fff;border:1px solid var(--glass-b);box-shadow:var(--sh-sm)}
+.ai-step p{margin-top:1rem;font-size:1.1rem;color:rgba(255,255,255,.9)}
+
+/* Safety Highlights */
+.highlights{margin:4rem 0}
+.highlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.8rem}
+.highlight-card{background:var(--glass);backdrop-filter:blur(12px);border-radius:var(--r-lg);padding:1.8rem;text-align:center;box-shadow:var(--sh-md);border:1px solid var(--glass-b);transition:var(--tr)}
+.highlight-card:hover{transform:scale(1.05);box-shadow:var(--sh-lg)}
+.highlight-icon{width:70px;height:70px;margin:auto auto 1rem;background:var(--glass);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;border:1px solid var(--glass-b)}
+
+/* SOS Button */
+.sos-btn{position:fixed;bottom:2rem;right:2rem;width:60px;height:60px;background:#ef4444;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:var(--sh-lg);cursor:pointer;z-index:999;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 15px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+
+/* Footer */
+.footer{background:rgba(0,0,0,.3);backdrop-filter:blur(10px);padding:3rem 0 1.5rem;margin-top:5rem;border-top:1px solid var(--glass-b)}
+.footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-bottom:2rem}
+.footer h4{margin-bottom:1rem;font-weight:600}
+.footer ul{list-style:none}
+.footer a{color:rgba(255,255,255,.8);text-decoration:none;transition:var(--tr)}
+.footer a:hover{color:#fff}
+.copyright{text-align:center;padding-top:1.5rem;border-top:1px solid var(--glass-b);color:rgba(255,255,255,.7);font-size:.9rem}
+
+/* Responsive */
+@media(max-width:992px){.hero h1{font-size:2.8rem}}
+@media(max-width:768px){
+  .nav-links,.auth-buttons{display:none}.mobile-menu{display:block}
+  .ai-steps{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">QuickFix+</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="index.html#features">Features</a></li>
+    </ul>
+    <div class="auth-buttons">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="signup.html" class="btn btn-primary">Sign Up</a>
+    </div>
+    <button class="mobile-menu">Menu</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>How QuickFix+ Works</h1>
+    <p>From emergency fix to AI-matched pro — get help in minutes, safely and reliably.</p>
+  </div>
+</section>
+
+<!-- Main Steps -->
+<section class="container steps-container">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-icon"><i class="fas fa-mobile-alt"></i></div>
+    <h3>Tell Us What You Need</h3>
+    <p>Search or select from 50+ services. Add photos, voice notes, or emergency flag.</p>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-icon"><i class="fas fa-brain"></i></div>
+    <h3>AI Finds the Best Pro</h3>
+    <p>Scans skill, rating, distance, availability, past jobs → picks the top 3.</p>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-icon"><i class="fas fa-clock"></i></div>
+    <h3>30-Minute Arrival</h3>
+    <p>For emergencies, verified pro arrives in <strong>30 mins or free</strong>.</p>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-icon"><i class="fas fa-shield-alt"></i></div>
+    <h3>Secure Chat & Track</h3>
+    <p>In-app chat/call. Share images. Live tracking. SOS button.</p>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+    <h3>Pay & Rate</h3>
+    <p>Secure payment. Optional insurance. 7-day warranty. Rate your pro.</p>
+  </div>
+</section>
+
+<!-- AI Flow -->
+<section class="ai-flow container">
+  <h2>AI Smart Matching Flow</h2>
+  <div class="ai-steps">
+    <div class="ai-step"><div class="ai-step-icon"><i class="fas fa-map-marker-alt"></i></div><p>Location</p></div>
+    <div style="font-size:2rem;color:#fff">→</div>
+    <div class="ai-step"><div class="ai-step-icon"><i class="fas fa-tools"></i></div><p>Skill</p></div>
+    <div style="font-size:2rem;color:#fff">→</div>
+    <div class="ai-step"><div class="ai-step-icon"><i class="fas fa-star"></i></div><p>Rating</p></div>
+    <div style="font-size:2rem;color:#fff">→</div>
+    <div class="ai-step"><div class="ai-step-icon"><i class="fas fa-brain"></i></div><p>Best Pro</p></div>
+  </div>
+</section>
+
+<!-- Safety Highlights -->
+<section class="container highlights">
+  <h2 style="text-align:center;margin-bottom:2rem">Safety. Trust. Guarantee.</h2>
+  <div class="highlight-grid">
+    <div class="highlight-card"><div class="highlight-icon"><i class="fas fa-id-card"></i></div><h3>Verified Workers</h3><p>ID + Address Proof</p></div>
+    <div class="highlight-card"><div class="highlight-icon"><i class="fas fa-shield-alt"></i></div><h3>In-App Chat</h3><p>No personal numbers</p></div>
+    <div class="highlight-card"><div class="highlight-icon"><i class="fas fa-exclamation-triangle"></i></div><h3>SOS Button</h3><p>One-tap help</p></div>
+    <div class="highlight-card"><div class="highlight-icon"><i class="fas fa-file-shield"></i></div><h3>Insurance</h3><p>Optional coverage</p></div>
+  </div>
+</section>
+
+<!-- SOS Button -->
+<div class="sos-btn" onclick="alert('SOS Activated!')">
+  <i class="fas fa-exclamation"></i>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer-content">
+    <div><h4>QuickFix+</h4><p>AI-Powered Local Service Hub</p></div>
+    <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li></ul></div>
+  </div>
+  <div class="container copyright">© 2025 QuickFix+. All rights reserved.</div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step-card').forEach(card => observer.observe(card));
+});
+</script>
+</body>
+</html>
